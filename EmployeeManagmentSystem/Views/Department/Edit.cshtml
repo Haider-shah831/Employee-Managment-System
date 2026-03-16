@@ -1,0 +1,28 @@
+﻿@model EmployeeManagmentSystem.Models.ViewModels.DepartmentViewModel;
+@{
+    ViewData["Title"] = "Edit Department";
+}
+
+<div class="p-4 container">
+    <div class="row p-4">
+        <div class="col-md-12">
+            <h3>Edit Department Details</h3>
+        </div>
+    </div>
+    <div class="p-4 row">
+        <div class="col-md-6">
+            <form method="post" asp-controller="Department" asp-action="Edit">
+                <input hidden asp-for="DepartmentId" />
+                <div class="mb-3">
+                    <label asp-for="Name" class="form-label fw-bold">Department Name</label>
+                    <input class="form-control" asp-for="Name" />
+                    <span asp-validation-for="Name" class="text-danger"></span>
+                </div>
+                
+              
+                <button type="submit" class="btn btn-dark">Edit Department</button>
+            </form>
+        </div>
+    </div>
+
+</div>

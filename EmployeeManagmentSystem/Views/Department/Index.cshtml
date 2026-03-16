@@ -1,0 +1,37 @@
+﻿@model IEnumerable<DepartmentViewModel>
+@{
+    ViewData["Title"] = "All Departments";
+}
+<div class="container p-4">
+    <div class="row">
+        <div class="col-md-12 p-4">
+            <div class="row">
+                <div class="col-md-12">
+                    <h3>All Departments</h3>
+                </div>
+            <div class="row p-4">
+             <div class="col-md-12">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Id</th>
+                                    <th>Name</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in Model)
+                                {
+                                    <tr>
+                                        <td>@item.DepartmentId</td>
+                                        <td>@item.Name</td>
+                                        <td><a asp-controller="Department" asp-action="Edit" class="btn btn-dark" asp-route-id="@item.DepartmentId">Edit</a></td>
+                                        <td><a asp-controller="Department" asp-action="Delete" class="btn btn-danger" onclick="return confirm('Are You Sure You Want To Delete?')" asp-route-id="@item.DepartmentId">Delete</a></td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+             </div>
+            </div>
+        </div>
+    </div>
+</div>
